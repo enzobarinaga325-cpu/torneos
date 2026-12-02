@@ -42,12 +42,11 @@ export function firstRescheduleDay(matchDates: Iterable<string>, today: string):
 }
 
 /**
- * Cuántos días de CALENDARIO después de hoy ve el público en la web (hoy + mañana). Es por
- * calendario, no por días con partidos: un viernes se ve viernes y sábado (que no tiene
- * partidos), así que los partidos del lunes aparecen recién el domingo. No cambia lo que se
+ * Cuántos días de CALENDARIO después de hoy ve el público en la web. Con 0 se ve solo el día
+ * de hoy: los partidos de cada día aparecen a las 00:00 de ese día. No cambia lo que se
  * protege al suspender (eso sigue usando `visibleUpcomingDays` / `firstRescheduleDay`).
  */
-export const PUBLIC_DAYS_AHEAD = 1;
+export const PUBLIC_DAYS_AHEAD = 0;
 
 /** Días con partidos que el público ve por delante: de hoy hasta hoy + PUBLIC_DAYS_AHEAD. */
 export function publicUpcomingDays(matchDates: Iterable<string>, today: string): string[] {

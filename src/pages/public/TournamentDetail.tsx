@@ -16,8 +16,8 @@ import { Select, Spinner } from "@/components/ui";
 /**
  * Para el público no se ve todo el calendario de una -- los días ya jugados quedan siempre
  * visibles (para poder consultar resultados viejos), pero de los que todavía no llegaron solo
- * se muestran hoy y mañana (ver PUBLIC_DAYS_AHEAD): los partidos del lunes aparecen el domingo.
- * La ventana corre sola cada día. Más adelante figura "Horario a confirmar".
+ * se muestra el de hoy (ver PUBLIC_DAYS_AHEAD): los partidos de cada día aparecen a las 00:00
+ * de ese día. La ventana corre sola cada día. Más adelante figura "Horario a confirmar".
  */
 function computeVisibleDays(availableDays: string[], todayIso: string): string[] {
   const upcoming = new Set(publicUpcomingDays(availableDays, todayIso));

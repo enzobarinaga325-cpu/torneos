@@ -60,21 +60,19 @@ describe("publicUpcomingDays (lo que ve la web pública)", () => {
   // oct 2026: lun 12, mar 13, mié 14, jue 15, vie 16, sáb 17, dom 18, lun 19
   const days = ["2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19"];
 
-  it("se ve hoy y mañana, nada más", () => {
-    expect(PUBLIC_DAYS_AHEAD).toBe(1);
-    expect(publicUpcomingDays(days, "2026-10-13")).toEqual(["2026-10-13", "2026-10-14"]);
-  });
-
-  it("el viernes solo se ve el viernes (el sábado no tiene partidos)", () => {
+  it("solo se ve el día de hoy", () => {
+    expect(PUBLIC_DAYS_AHEAD).toBe(0);
+    expect(publicUpcomingDays(days, "2026-10-13")).toEqual(["2026-10-13"]);
     expect(publicUpcomingDays(days, "2026-10-16")).toEqual(["2026-10-16"]);
   });
 
-  it("el sábado no se ve el lunes; el domingo sí", () => {
+  it("los partidos del lunes no se ven ni el sábado ni el domingo", () => {
     expect(publicUpcomingDays(days, "2026-10-17")).toEqual([]);
-    expect(publicUpcomingDays(days, "2026-10-18")).toEqual(["2026-10-19"]);
+    expect(publicUpcomingDays(days, "2026-10-18")).toEqual([]);
+    expect(publicUpcomingDays(days, "2026-10-19")).toEqual(["2026-10-19"]);
   });
 
-  it("si hoy no hay partidos, igual se ve mañana", () => {
-    expect(publicUpcomingDays(["2026-10-14", "2026-10-15"], "2026-10-13")).toEqual(["2026-10-14"]);
+  it("si hoy no hay partidos, no se ve nada por delante", () => {
+    expect(publicUpcomingDays(["2026-10-14", "2026-10-15"], "2026-10-13")).toEqual([]);
   });
 });
