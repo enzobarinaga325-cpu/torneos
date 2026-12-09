@@ -1,0 +1,5 @@
+# La liga y los torneos de Off-Side ahora se ven en Turnazo. El panel /admin sigue andando acá.
+/                                https://turnazo.pages.dev/c/offside                   302
+/torneo/super-liga-off-side      https://turnazo.pages.dev/c/offside/torneo/super-liga 302
+/torneo/*                        https://turnazo.pages.dev/c/offside                   302
+/*    /index.html   200
